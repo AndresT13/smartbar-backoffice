@@ -1,0 +1,43 @@
+responses:
+  '201':
+    $ref: '#/components/responses/201'
+  /tables/{tableId}:
+    parameters:
+      - name: tableId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - Tables
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/table'
+components:
+  schemas:
+    category:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+    # El fragmento no especifica las propiedades de article ni de table.
+    article:
+      type: object
+    table:
+      type: object
+  responses:
+    '201':
+      description: Entity successfully created
+      headers:
+        Location:
+          description: Entity successfully created
+          schema:
+            type: string
+            format: uri-reference
