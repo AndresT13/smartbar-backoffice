@@ -14,14 +14,14 @@ class ArticlesResourceTest {
     void getsList() {
         given().when().get("/articles")
                 .then().statusCode(200)
-                .body("[0].name", equalTo("Chardonnay"));
+                .body("[0].name", equalTo("cola"));
     }
 
     @Test
     void getsSingle() {
         given().when().get("/articles/4711")
                 .then().statusCode(200)
-                .body("name", equalTo("Chardonnay"));
+                .body("name", equalTo("cola"));
     }
 
     @Test

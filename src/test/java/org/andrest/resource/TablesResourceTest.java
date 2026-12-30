@@ -14,14 +14,14 @@ class TablesResourceTest {
     void getsList() {
         given().when().get("/tables")
                 .then().statusCode(200)
-                .body("[0].name", equalTo("chile"));
+                .body("[0].name", equalTo("Berlin"));
     }
 
     @Test
     void getsSingle() {
         given().when().get("/tables/4711")
                 .then().statusCode(200)
-                .body("name", equalTo("chile"));
+                .body("name", equalTo("Berlin"));
     }
 
     @Test

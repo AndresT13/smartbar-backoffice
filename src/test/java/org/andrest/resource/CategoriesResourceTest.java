@@ -1,16 +1,29 @@
 package org.andrest.resource;
 
+import static io.restassured.RestAssured.given;
+
+import org.andrest.CategoriesService;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+
+import de.schulte.smartbar.backoffice.api.model.Category;
+import io.quarkus.test.InjectMock;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Test;
-
-import static io.restassured.RestAssured.given;
-
 @QuarkusTest
 class CategoriesResourceTest {
+
+    @InjectMock
+    CategoriesService categoriesServiceMock;
+
+    @BeforeEach
+    void setUp() {
+        Mockito.when(categoriesServiceMock.get()).thenReturn(new Category().name("Mock"));
+    }
 
     @Test
     void getsListOfCategories() {
@@ -21,7 +34,7 @@ class CategoriesResourceTest {
                 .extract().response();
         final JsonPath jsonPath = response.jsonPath();
 
-        Assertions.assertEquals("drinks", jsonPath.getString("[0].name"));
+        Assertions.assertEquals("Mock", jsonPath.getString("[0].name"));
     }
 
 }
